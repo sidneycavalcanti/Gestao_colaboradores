@@ -34,21 +34,21 @@ app.use(helmet());
 // -----------------------------------------------------
 const allowedOrigins = [
   "http://localhost:5173",
+  "http://localhost:8081",
+  "http://localhost:8080",
+  "http://127.0.0.1:8081",
+  "http://127.0.0.1:8080",
   "https://gestao-colaboradores.vercel.app",
 ];
 
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Permite Postman, Insomnia, server-to-server
       if (!origin) return callback(null, true);
-
-      if (allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+      if (allowedOrigins.includes(origin)) return callback(null, true);
 
       console.warn("🚫 CORS bloqueado para origem:", origin);
-      return callback(new Error("CORS bloqueado pelo servidor"));
+      return callback(null, false); // não gera 500
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
